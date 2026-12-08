@@ -1,31 +1,45 @@
-# Stillroom — Home & Desk Goods
+# Stillroom - Java Full Stack E-Commerce
 
-A full-stack portfolio e-commerce storefront and studio admin built with **Java 17, Spring Boot 3.2, React 18, Vite, Tailwind CSS, Zustand, and MongoDB**.
+**A home and desk goods storefront with a dedicated studio admin.**
 
-> **Demo checkout notice:** Stillroom is a portfolio demo. Checkout is clearly simulated using **Cash on Delivery (COD)** only — no card details or real payment processing are collected or performed. All catalog data and artwork are synthetic/original.
+Customers can browse a curated catalog, place an order, and track it from their account. Studio admins manage the catalog, inventory, and fulfillment from the same application.
+
+**Java 17** · **Spring Boot** · **React** · **Tailwind CSS** · **MongoDB**
+
+[Screenshots](#screenshots) · [Features](#features) · [Local setup](#local-setup) · [Verification](#verification) · [Deployment](#deployment-configuration)
+
+> **Portfolio demo.** Checkout simulates cash on delivery. The app collects no payment details and processes no real payments.
 
 ## Screenshots
 
-| Storefront | Admin Overview |
-|---|---|
-| ![Stillroom storefront](docs/screenshots/storefront.png) | ![Stillroom admin dashboard](docs/screenshots/admin-dashboard.png) |
+### Storefront
+
+![Stillroom home and desk goods storefront](docs/screenshots/storefront.png)
+
+Browse four collections with 12 sample products and original illustrations.
+
+### Studio Admin
+
+![Stillroom studio admin dashboard](docs/screenshots/admin-dashboard.png)
+
+Review sales and stock at a glance, then manage products, customers, and orders.
 
 ## Features
 
 ### Storefront
-- Browse, search, filter by category, and sort a curated 12-item catalog across Lighting, Ceramics, Desk, and Textiles.
-- Responsive design across mobile (360px), tablet (768px), and desktop (1440px) with accessible keyboard navigation, focus states, and dialogs.
-- Product detail pages with availability status, quantity selection, wishlist toggling, and customer reviews.
-- Server-calculated cart totals (subtotal, 18% GST, shipping) and idempotent order creation (`clientRequestId` backed by a MongoDB partial unique index).
-- Order confirmation, history, tracking numbers, and customer cancellation for eligible orders.
-- JWT authentication with `returnTo` redirects, protected routes, and user profile management.
+
+- **Catalog:** Search, filter, and sort Lighting, Ceramics, Desk, and Textiles. Product pages show availability, quantity options, and customer reviews.
+- **Account:** Register, sign in, save wishlist items, and manage a profile. After sign-in, shoppers return to their intended page.
+- **Checkout:** The server calculates cart totals, including 18% GST and shipping. A request ID and a MongoDB unique index protect against duplicate orders.
+- **Order tracking:** View confirmation, order history, and tracking numbers. Customers can cancel eligible orders.
+- **Responsive layout:** Mobile, tablet, and desktop views support keyboard navigation, visible focus, and accessible dialogs.
 
 ### Studio Admin
-- Dashboard overview with recognised revenue, order counts, active products, customers, pending reviews, and low-stock alerts.
-- Full product CRUD (create, edit, pricing, inventory, category assignment, archive/relist without breaking historical orders).
-- Category management with accessible slide-over editor and deletion protection when products are assigned.
-- Order fulfillment workflow (`Pending → Confirmed → Processing → Shipped → Delivered → Refunded` / `Cancelled`) with tracking numbers.
-- Customer management with role promotion/demotion, account deactivation/reactivation, and self-modification guards.
+
+- **Dashboard:** Review recognized revenue, order counts, active products, customers, pending reviews, and low-stock alerts.
+- **Catalog management:** Edit prices, stock, and categories. Archive or relist products while retaining their order history. Categories with assigned products are protected from deletion.
+- **Fulfillment:** Advance orders through confirmation, processing, shipping, and delivery. Add tracking numbers and handle eligible cancellations and refunds.
+- **Customer management:** Change roles and account status with safeguards against modifying your own admin access.
 
 ## Technology Stack
 
@@ -65,12 +79,18 @@ ADMIN_EMAIL=admin@stillroom.local
 ADMIN_PASSWORD=replace-with-a-strong-local-password
 ```
 
-Run the backend:
+Run the backend on macOS or Linux:
 
 ```bash
 cd backend
-./mvnw spring-boot:run        # macOS / Linux
-.\mvnw.cmd spring-boot:run    # Windows PowerShell
+bash ./mvnw spring-boot:run
+```
+
+On Windows PowerShell:
+
+```powershell
+Set-Location backend
+.\mvnw.cmd spring-boot:run
 ```
 
 Health check: `http://localhost:8080/api/health`
@@ -89,7 +109,7 @@ Frontend runs at `http://localhost:5173` and proxies `/api` to `http://localhost
 
 ```bash
 # Backend unit & integration tests (requires MongoDB on localhost:27017)
-cd backend && ./mvnw verify
+cd backend && bash ./mvnw verify
 
 # Frontend lint & production build
 cd frontend && npm run lint && npm run build
