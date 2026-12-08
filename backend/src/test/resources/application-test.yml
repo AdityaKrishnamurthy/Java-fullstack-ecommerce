@@ -1,0 +1,13 @@
+jwt:
+  secret: c3RpbGxyb29tLXRlc3Qtc2VjcmV0LWtleS1mb3Itand0LXNpZ25pbmctMTIzNDU2Nzg5MA==
+  expiration: 86400000
+
+cors:
+  allowed-origins: http://localhost:5173
+
+app:
+  seed:
+    enabled: false
+  admin:
+    email: ""
+    password: ""
