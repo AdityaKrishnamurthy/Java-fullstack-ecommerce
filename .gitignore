@@ -1,0 +1,22 @@
+frontend/node_modules
+backend/target/classes
+backend/target/
+TODO.md
+backend/.env
+.env
+# Environment variables and secrets
+.env.*
+!.env.example
+frontend/.env
+
+# Build outputs and dependencies
+**/node_modules/
+**/target/
+**/dist/
+**/build/
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
