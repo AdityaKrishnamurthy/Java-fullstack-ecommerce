@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-normal tracking-[-0.01em] text-ink;
+  }
+
+  ::selection {
+    @apply bg-forest-700 text-cream;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-forest-600 ring-offset-2 ring-offset-paper;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-forest-700;
+  }
+
+  .display-title {
+    @apply font-display text-4xl leading-[1.08] sm:text-5xl lg:text-6xl;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-light,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-forest-700 text-cream hover:bg-forest-800 active:bg-forest-900;
+  }
+
+  .btn-secondary {
+    @apply border border-forest-700 bg-transparent text-forest-800 hover:bg-forest-700 hover:text-cream;
+  }
+
+  .btn-light {
+    @apply border border-line bg-surface text-ink hover:border-forest-600 hover:text-forest-800;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-ink/70 hover:bg-ink/5 hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply bg-error-500 text-white hover:bg-error-600;
+  }
+
+  .btn-sm {
+    @apply px-3.5 py-2 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink transition-colors placeholder:text-ink/35 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-error {
+    @apply border-error-500 focus:border-error-500 focus:ring-error-500/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs text-error-600;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+
+  .surface-panel {
+    @apply rounded-2xl border border-line bg-surface p-5 sm:p-6;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none;
+  }
+
+  .link {
+    @apply font-medium text-forest-700 underline decoration-forest-700/30 underline-offset-4 transition-colors hover:decoration-forest-700;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-line/70;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink/75;
+  }
+
+  .nav-link {
+    @apply relative px-1 py-1 text-sm text-ink/70 transition-colors hover:text-forest-800;
+  }
+
+  .nav-link-active {
+    @apply text-forest-800 after:absolute after:-bottom-0.5 after:left-0 after:right-0 after:h-px after:bg-forest-700;
+  }
+
+  .admin-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .admin-table th {
+    @apply border-b border-line px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/50;
+  }
+
+  .admin-table td {
+    @apply border-b border-line/70 px-4 py-3.5 align-middle text-ink/80;
+  }
+
+  .admin-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
