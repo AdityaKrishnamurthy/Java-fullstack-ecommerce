@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ecommerce-backend
+  config:
+    import: optional:file:.env[.properties],optional:file:backend/.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/ecommerce}
+      auto-index-creation: true
+
+server:
+  port: ${PORT:8080}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION_MS:86400000} # 24 hours in milliseconds
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+app:
+  seed:
+    enabled: ${SEED_DEMO_DATA:false}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+    first-name: ${ADMIN_FIRST_NAME:Studio}
+    last-name: ${ADMIN_LAST_NAME:Admin}
+
+logging:
+  level:
+    com.ecommerce: INFO
+    org.springframework.security: WARN
