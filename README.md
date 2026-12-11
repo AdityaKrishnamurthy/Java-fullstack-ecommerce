@@ -1,78 +1,155 @@
-# 🛒 E-Commerce Platform
+# 🛒 Java Full-Stack E-Commerce Platform
 
-A modern Full-Stack E-Commerce Website built with **Spring Boot 3** and **React**.
+A full-stack e-commerce web application built using **Java Spring Boot, React, and MongoDB**, featuring customer shopping functionality and an administrative dashboard.
 
+## 📌 Project Overview
 
-https://github.com/user-attachments/assets/c8f39a48-1b21-4a6a-adca-0a65a1eef143
+This project provides an online shopping platform where users can browse products, manage shopping carts, place orders, track purchases, and submit product reviews. Administrators can manage products, categories, orders, and users through a dedicated dashboard.
 
+## ✨ Key Features
 
-## ✨ Features
+### 👤 User Features
+- Secure user authentication using JWT.
+- User registration and login.
+- Product browsing and search.
+- Shopping cart management.
+- Wishlist management.
+- Order placement and tracking.
+- Product reviews and ratings.
+- User profile management.
 
-| User Features | Admin Features |
-|--------------|----------------|
-| 🔐 JWT Authentication | 📊 Dashboard & Analytics |
-| 🛍️ Product Browsing & Search | 📦 Product Management |
-| 🛒 Shopping Cart | 📂 Category Management |
-| 📦 Order Tracking | 📋 Order Management |
-| ⭐ Reviews & Ratings | 👥 User Management |
+### 🛠️ Admin Features
+- Admin dashboard and analytics.
+- Product management (Add, Update, Delete).
+- Category management.
+- Order management.
+- User management.
 
-## 🛠️ Tech Stack
+## 💻 Technology Stack
 
-| Backend | Frontend | Database |
-|---------|----------|----------|
-| Java 21 | React 18 | MongoDB |
-| Spring Boot 3.2 | Vite 5 | |
-| Spring Security (JWT) | Tailwind CSS | |
-| Spring Data MongoDB | Zustand | |
+| Layer | Technologies |
+|---|---|
+| Backend | Java 21, Spring Boot 3.2 |
+| Security | Spring Security, JWT |
+| Database | MongoDB |
+| Data Access | Spring Data MongoDB |
+| Frontend | React 18, Vite 5 |
+| Styling | Tailwind CSS |
+| State Management | Zustand |
+| Build Tool | Maven |
+| Version Control | Git, GitHub |
 
-## 🚀 Quick Start
+## 🏗️ Project Structure
+
+```text
+java-fullstack-ecommerce/
+│
+├── backend/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       └── resources/
+│   ├── pom.xml
+│   └── mvnw.cmd
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── store/
+│   └── package.json
+│
+├── JAVA PROJECT IMAGES/
+├── .gitignore
+├── README.md
+├── SETUP.md
+└── Dockerfile
+```
+
+## ⚙️ Installation & Setup
 
 ### Prerequisites
-- Java 21, Node.js 18+, MongoDB
 
-### Backend
+- Java 21
+- Node.js 18 or later
+- MongoDB
+- Git
+
+### 1. Clone the Repository
+
 ```bash
-cd backend
-# Set environment variables in .env file
-.\mvnw.cmd spring-boot:run
+git clone https://github.com/bvikas013/java-fullstack-ecommerce.git
+
+cd java-fullstack-ecommerce
 ```
-Server runs at `http://localhost:8080`
 
-### Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
-App runs at `http://localhost:5173`
+### 2. Configure MongoDB and Backend
 
-## ⚙️ Environment Variables
+Start your local MongoDB server.
 
-**Backend** (`.env`)
+Create a `.env` file inside the `backend` directory:
+
 ```env
 MONGODB_URI=mongodb://localhost:27017/ecommerce
 JWT_SECRET=your-secret-key
 ```
 
-**Frontend** (`.env`)
+Navigate to the backend:
+
+```bash
+cd backend
+```
+
+Run the Spring Boot application on Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Backend URL: `http://localhost:8080`
+
+### 3. Configure and Run Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file inside the frontend directory:
+
 ```env
 VITE_API_URL=http://localhost:8080/api
 ```
 
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend URL: `http://localhost:5173`
+
+## 📸 Application Screenshots
+
+Screenshots of the application are available in the `JAVA PROJECT IMAGES` directory.
+
+## 🔐 Security
+
+- JWT-based authentication.
+- Spring Security integration.
+- Environment variables for sensitive configuration.
+- `.env` files excluded from version control.
+
+**Never commit actual credentials, database passwords, or JWT secrets.**
+
 ## 📄 License
 
-
-## 👥 Team
-
-| Name                | Role                                                      |
-|---------------------|------------------------------------------------------------
-| Shriram Mange       | [GitHub](https://github.com/Shriram2005) · [Portfolio](https://shrirammange.tech) · [Email](mailto:mange.shriram@gmail.com) |
-| Chanchal Fegade     | [GitHub](https://github.com/chanchalfegade29) · [Email](mailto:fegadechanchal@gmail.com) |
-| Sahil Gite          | [GitHub](https://github.com/sahilgite1023) · [LinkedIn](https://www.linkedin.com/in/sahilgite2003) |
-| Anushka Shinde      | [GitHub](https://github.com/anushkashinde7188) · [Portfolio](https://anushkashinde.netlify.app/) · [Email](mailto:anushkashinde1504@gmail.com) |
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
-MIT License
+**Repository:** [bvikas013/java-fullstack-ecommerce](https://github.com/bvikas013/java-fullstack-ecommerce)
 
-<p align="center">Built with ❤️ by Shriram Mange</p>
