@@ -79,9 +79,9 @@ java-fullstack-ecommerce/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/bvikas013/java-fullstack-ecommerce.git
+git clone https://github.com/AdityaKrishnamurthy/Java-fullstack-ecommerce.git
 
-cd java-fullstack-ecommerce
+cd Java-fullstack-ecommerce
 ```
 
 ### 2. Configure MongoDB and Backend
@@ -148,8 +148,3 @@ Screenshots of the application are available in the `JAVA PROJECT IMAGES` direct
 ## 📄 License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-**Repository:** [bvikas013/java-fullstack-ecommerce](https://github.com/bvikas013/java-fullstack-ecommerce)
-
