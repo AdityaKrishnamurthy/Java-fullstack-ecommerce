@@ -2,6 +2,8 @@
 
 **A home and desk goods storefront with a dedicated studio admin.**
 
+[Open the live storefront](https://stillroom-store.vercel.app/) · [API health](https://stillroom-api-4lsg.onrender.com/api/health)
+
 Customers can browse a curated catalog, place an order, and track it from their account. Studio admins manage the catalog, inventory, and fulfillment from the same application.
 
 **Java 17** · **Spring Boot** · **React** · **Tailwind CSS** · **MongoDB**
@@ -9,6 +11,8 @@ Customers can browse a curated catalog, place an order, and track it from their 
 [Screenshots](#screenshots) · [Features](#features) · [Local setup](#local-setup) · [Verification](#verification) · [Deployment](#deployment-configuration)
 
 > **Portfolio demo.** Checkout simulates cash on delivery. The app collects no payment details and processes no real payments.
+
+The demo API runs on Render Free and can take a moment to wake after inactivity. Use sample details when trying checkout.
 
 ## Screenshots
 
