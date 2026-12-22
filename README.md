@@ -58,6 +58,7 @@ All product and category illustrations in `frontend/public/images/` and `fronten
 
 ### Prerequisites
 - **Java 17** JDK
+- **Maven 3.9** (macOS or Linux)
 - **Node.js 18+**
 - **MongoDB** (local instance, Docker `mongo:7`, or MongoDB Atlas)
 
@@ -83,7 +84,7 @@ Run the backend on macOS or Linux:
 
 ```bash
 cd backend
-bash ./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
 On Windows PowerShell:
@@ -109,7 +110,7 @@ Frontend runs at `http://localhost:5173` and proxies `/api` to `http://localhost
 
 ```bash
 # Backend unit & integration tests (requires MongoDB on localhost:27017)
-cd backend && bash ./mvnw verify
+cd backend && mvn verify
 
 # Frontend lint & production build
 cd frontend && npm run lint && npm run build
